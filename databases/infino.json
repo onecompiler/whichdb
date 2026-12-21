@@ -1,0 +1,202 @@
+{
+  "slug": "infino",
+  "name": "Infino",
+  "aliases": [],
+  "tagline": "Embedded search library for BM25, vector, hybrid and SQL queries over Parquet on disk or object storage.",
+  "description": "Infino is an open-source search library written in Rust that runs inside the application process, with Python and Node.js bindings. It stores tables as standard Parquet files with the BM25 and vector indexes embedded in the same files, on local disk, Amazon S3, Azure Blob Storage or Google Cloud Storage. One copy of the data serves full-text search, approximate vector search (an IVF index that scores candidates with 1-bit codes and re-scores the best ones with 2-byte codes), hybrid search merged with reciprocal rank fusion, and SQL through Apache DataFusion, where the search functions are table functions that can be filtered, joined and aggregated. It fits retrieval over mostly append-only data that already lives in object storage. Infino Cloud is an optional managed service running the same engine.",
+  "productType": "library",
+  "status": "active",
+  "maturity": "emerging",
+  "primaryModel": "search",
+  "models": [
+    "search",
+    "vector",
+    "columnar"
+  ],
+  "workloads": [
+    "full-text-search",
+    "vector-search",
+    "rag",
+    "embedded",
+    "lakehouse"
+  ],
+  "architecture": [
+    "embedded",
+    "shared-storage"
+  ],
+  "developer": "Infino AI Inc.",
+  "vendorType": "company",
+  "initialRelease": 2026,
+  "latestVersion": {
+    "version": "1.2.1",
+    "date": "2026-12-20"
+  },
+  "writtenIn": [
+    "Rust"
+  ],
+  "basedOn": "Apache Parquet and Apache DataFusion",
+  "license": {
+    "type": "permissive",
+    "name": "Apache License 2.0",
+    "spdx": "Apache-2.0"
+  },
+  "pricing": {
+    "models": [
+      "open-source",
+      "usage-based",
+      "enterprise-contract"
+    ],
+    "freeTier": true,
+    "notes": "The library is free and open source. Infino Cloud is pay as you go after a 7-day free trial. Enterprise (single-tenant, on-premise or hosted) is a custom contract."
+  },
+  "deployment": {
+    "selfHosted": true,
+    "managedByVendor": true,
+    "serverless": true,
+    "embedded": true,
+    "edge": false,
+    "kubernetesOperator": false,
+    "cloudProviders": [
+      "aws",
+      "gcp",
+      "azure"
+    ],
+    "platforms": [
+      "linux",
+      "macos"
+    ]
+  },
+  "managedServices": [
+    {
+      "name": "Infino Cloud",
+      "provider": "Infino AI",
+      "url": "https://infino.ai/docs/cloud"
+    }
+  ],
+  "scale": {
+    "tier": "medium",
+    "horizontalScaling": "none",
+    "multiRegion": "none",
+    "notes": "Storage grows with the object store and queries read only the byte ranges they need. Compute is the process that embeds the library. Multi-node distributed query is listed as an Enterprise feature."
+  },
+  "consistency": {
+    "acid": "limited",
+    "models": [
+      "strong"
+    ]
+  },
+  "schemaMode": "strict",
+  "queryLanguages": [
+    "SQL (Apache DataFusion)",
+    "Infino search API"
+  ],
+  "apis": [
+    "Rust",
+    "Python",
+    "Node.js",
+    "HTTPS (Infino Cloud)"
+  ],
+  "compatibleWith": [],
+  "drivers": [
+    "Rust",
+    "Python",
+    "Node.js"
+  ],
+  "features": {
+    "transactions": false,
+    "joins": true,
+    "secondaryIndexes": true,
+    "fullTextSearch": true,
+    "vectorSearch": true,
+    "geospatial": false,
+    "json": false,
+    "changeDataCapture": false,
+    "triggers": false,
+    "storedProcedures": false,
+    "materializedViews": false,
+    "ttl": false,
+    "pubSub": false,
+    "columnarStorage": true,
+    "inMemory": false,
+    "persistence": true,
+    "compression": true,
+    "encryptionAtRest": false,
+    "rbac": false,
+    "timeTravel": false,
+    "branching": false,
+    "onlineSchemaChanges": true,
+    "streamingIngest": false,
+    "offlineSync": false,
+    "wasm": false
+  },
+  "strengths": [
+    "BM25, vector, hybrid and SQL queries run over one copy of the data",
+    "Search results are SQL relations, so they can be filtered, joined and aggregated in one statement",
+    "Indexes live inside standard Parquet files that DuckDB, pyarrow and DataFusion can still read",
+    "No server to run: the library embeds in Rust, Python or Node.js processes",
+    "Reads only the byte ranges a query needs from S3, Azure Blob Storage or Google Cloud Storage, and caches them locally"
+  ],
+  "weaknesses": [
+    "The first query on uncached data pays an object-store round trip of hundreds of milliseconds",
+    "Writes are append-only, and updates and deletes go through tombstones, so it is not built for row-level OLTP",
+    "No SQL wire protocol, so Postgres or JDBC clients cannot connect to it",
+    "No fuzzy matching, highlighting or geo queries, and fewer language analyzers than Lucene",
+    "No Windows builds yet",
+    "Young project, first released in 2026"
+  ],
+  "useCases": [
+    "Hybrid keyword and vector retrieval for RAG and AI agents",
+    "Full-text and vector search over Parquet data already kept in object storage",
+    "Search combined with SQL filters, joins and aggregates in a single query",
+    "Embedded search inside an application without a separate search cluster"
+  ],
+  "notIdealFor": [
+    "High-rate transactional updates",
+    "Workloads dominated by one-off queries against data that has never been read",
+    "Teams that need a network database server many clients connect to"
+  ],
+  "notableUsers": [],
+  "alternatives": [
+    "lancedb",
+    "elasticsearch",
+    "opensearch",
+    "apache-lucene",
+    "tantivy",
+    "turbopuffer",
+    "duckdb"
+  ],
+  "tags": [
+    "full-text-search",
+    "vector-database",
+    "hybrid-search",
+    "parquet",
+    "embedded",
+    "rust",
+    "open-source"
+  ],
+  "links": {
+    "website": "https://infino.ai/",
+    "docs": "https://infino.ai/docs",
+    "repository": "https://github.com/infino-ai/infino",
+    "pricing": "https://infino.ai/pricing/",
+    "changelog": "https://github.com/infino-ai/infino/releases"
+  },
+  "ids": {
+    "github": "infino-ai/infino",
+    "npm": "@infino-ai/infino",
+    "pypi": "infino",
+    "crates": "infino",
+    "hackerNewsQuery": "Infino search"
+  },
+  "brand": {},
+  "sources": [
+    "https://github.com/infino-ai/infino",
+    "https://github.com/infino-ai/infino/releases",
+    "https://pypi.org/project/infino/",
+    "https://infino.ai/docs/core-concepts",
+    "https://infino.ai/docs/sql-reference",
+    "https://infino.ai/docs/tradeoffs",
+    "https://infino.ai/pricing/"
+  ],
+  "lastVerified": "2026-12-21"
+}
